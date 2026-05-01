@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, useColorScheme } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 
 interface TimePickerSectionProps {
@@ -10,19 +10,24 @@ interface TimePickerSectionProps {
 }
 
 export default function TimePickerSection({ checkedInAt, onClose, onClear, onChangeDate }: TimePickerSectionProps) {
+  const isDark = useColorScheme() === 'dark';
+
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      isDark && { backgroundColor: '#1C1C1E', borderTopColor: '#38383A' },
+    ]}>
       <View style={styles.header}>
-        <Text style={styles.title}>언제 방문했나요?</Text>
+        <Text style={[styles.title, isDark && { color: '#F9FAFB' }]}>언제 방문했나요?</Text>
         <TouchableOpacity onPress={onClose}>
-          <Text style={styles.closeButton}>완료</Text>
+          <Text style={[styles.closeButton, isDark && { backgroundColor: '#2C2C2E', color: '#9CA3AF' }]}>완료</Text>
         </TouchableOpacity>
       </View>
       <DateTimePicker
         value={checkedInAt || new Date()}
         mode="datetime"
         display="spinner"
-        textColor="#1F2937"
+        textColor={isDark ? '#F9FAFB' : '#1F2937'}
         onChange={(_, date) => {
           if (date) onChangeDate(date);
         }}

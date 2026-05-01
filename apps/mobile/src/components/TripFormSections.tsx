@@ -6,6 +6,7 @@ import {
   StyleSheet,
   Platform,
   Switch,
+  useColorScheme,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -86,6 +87,8 @@ export interface TripDateSectionProps {
 }
 
 export function TripDateSection({ label, iconName, iconColor, labelStyle, date, showPicker, onToggle, onDateChange, onDone }: TripDateSectionProps) {
+  const isDark = useColorScheme() === 'dark';
+
   return (
     <View style={styles.dateSection}>
       <TouchableOpacity onPress={onToggle} style={styles.dateCard}>
@@ -98,17 +101,21 @@ export function TripDateSection({ label, iconName, iconColor, labelStyle, date, 
         </Text>
       </TouchableOpacity>
       {showPicker && (
-        <View style={styles.pickerContainer}>
+        <View style={[styles.pickerContainer, isDark && { backgroundColor: '#1C1C1E' }]}>
           <DateTimePicker
             value={date || new Date()}
             mode="date"
             display="spinner"
+            textColor={isDark ? '#F9FAFB' : '#1F2937'}
             onChange={(_, d) => {
               if (Platform.OS === 'android') onDone();
               if (d) onDateChange(d);
             }}
           />
-          <TouchableOpacity onPress={onDone} style={styles.pickerDoneButton}>
+          <TouchableOpacity onPress={onDone} style={[
+            styles.pickerDoneButton,
+            isDark && { borderTopColor: '#38383A' },
+          ]}>
             <Text style={styles.pickerDoneText}>완료</Text>
           </TouchableOpacity>
         </View>
