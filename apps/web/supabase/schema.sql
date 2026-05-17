@@ -48,13 +48,19 @@ CREATE TABLE IF NOT EXISTS user_profiles (
 );
 
 -- auth.users 생성 시 user_profiles 자동 생성 트리거
-CREATE OR REPLACE FUNCTION handle_new_user()
-RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
 BEGIN
-  INSERT INTO user_profiles (id) VALUES (NEW.id);
+  INSERT INTO public.user_profiles (id) VALUES (NEW.id);
   RETURN NEW;
 END;
-$$ language 'plpgsql' SECURITY DEFINER;
+$$;
+
+REVOKE EXECUTE ON FUNCTION public.handle_new_user() FROM anon, authenticated;
 
 CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
@@ -144,3 +150,7 @@ CREATE TRIGGER user_profiles_updated_at BEFORE UPDATE ON user_profiles
 
 -- 8. 스토리지 버킷 (Supabase Dashboard에서 수동 생성)
 -- 버킷 이름: 'trip-photos' / Public access: true
+-- Storage 정책 (storage.objects RLS):
+--   Public Upload (INSERT): 인증 사용자 업로드 허용
+--   Public Delete (DELETE): 인증 사용자 삭제 허용
+--   SELECT 정책 없음: 목록 열거 차단 (사진 표시는 CDN public URL 경유)
