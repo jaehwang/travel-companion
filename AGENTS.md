@@ -13,6 +13,8 @@
 
 **모바일 앱 작업 시 필독**: `apps/mobile/` 코드를 수정할 때는 [`docs/mobile/constitution.md`](docs/mobile/constitution.md)를 먼저 읽는다. 소스 파일별 명세 문서 매핑, 기능 추가 체크리스트, 테스트·명세 작성 규칙이 정의되어 있다.
 
+**iOS 빌드·실행 시 필독 (Expo SDK 58 적용 전까지)**: Xcode 27(iOS 27 SDK) 환경에서는 `npx expo run:ios`가 동작하지 않고, 기본 `ios/` 설정으로 빌드한 앱은 실행 직후 크래시한다. iOS 앱을 빌드·실행하거나 `apps/mobile/ios/`를 수정·재생성(`expo prebuild`)할 때는 [`TODO.ios27.md`](TODO.ios27.md)를 먼저 읽고 그 절차를 따른다. Expo SDK 58로 업그레이드하면 문서의 "Expo SDK 58 정식 출시 후 할 일"을 처리하고 이 안내를 삭제한다.
+
 ---
 
 ## 명령어
@@ -86,6 +88,7 @@ Expo React Native (iOS). CRUD는 Supabase JS SDK 직접 호출, Places / Calenda
 모바일 실행:
 - 시뮬레이터: `npx expo run:ios`
 - 실기기: `npx expo run:ios --device --configuration Release`
+- **Xcode 27 환경 (Expo SDK 58 적용 전까지)**: 위 `npx expo run:ios` 명령 대신 [`TODO.ios27.md`](TODO.ios27.md)의 "빌드·설치 명령"(`xcodebuild` + `xcrun devicectl`)을 사용한다. `expo prebuild`로 `ios/`를 다시 만들었다면 같은 문서의 1~3번 수정을 다시 적용한다.
 - E2E 빌드: `cd apps/mobile && npm run e2e:build` (네이티브 코드 변경 시에만)
 - E2E 테스트 전 웹 dev 서버 필수, 시뮬레이터에 로그인 세션 필요
 
