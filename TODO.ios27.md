@@ -185,5 +185,5 @@ xcrun devicectl device process launch --device 00008120-001C29A83CB8201E com.jae
 - [x] `ENABLE_USER_SCRIPT_SANDBOXING`: SDK 58 템플릿은 이 값을 지정하지 않으며, 수정 없이 JS 번들 단계가 성공함
 - [x] 실기기(iPhone 15 Plus, iOS 27.2.1) Release 빌드·실행, 로그인된 상태로 메인 화면 진입
   - 처음에는 실행 직후 크래시했다. RN 0.88이 제거한 `InteractionManager`를 `@react-navigation/stack` 7.8.5가 호출한 것이 원인이며, React Navigation을 7.x 최신으로 올려 해결했다. 회귀 테스트: `src/navigation/__tests__/stackTransition.test.tsx`
-- [ ] Google 로그인 리다이렉트(딥링크), 지도, 사진 선택·업로드, 사진 뷰어 제스처
+- [x] (실기기, 사용자 확인) Google 로그인 리다이렉트(딥링크), 지도, 사진 선택·업로드, 사진 뷰어 제스처
 - [ ] Detox E2E
