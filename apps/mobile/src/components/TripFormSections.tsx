@@ -101,7 +101,7 @@ export function TripDateSection({ label, iconName, iconColor, labelStyle, date, 
         </Text>
       </TouchableOpacity>
       {showPicker && (
-        <View style={[styles.pickerContainer, isDark && { backgroundColor: '#1C1C1E' }]}>
+        <View style={[styles.pickerContainer, isDark && styles.pickerContainerDark]}>
           <DateTimePicker
             value={date || new Date()}
             mode="date"
@@ -114,7 +114,7 @@ export function TripDateSection({ label, iconName, iconColor, labelStyle, date, 
           />
           <TouchableOpacity onPress={onDone} style={[
             styles.pickerDoneButton,
-            isDark && { borderTopColor: '#38383A' },
+            isDark && styles.pickerDoneButtonDark,
           ]}>
             <Text style={styles.pickerDoneText}>완료</Text>
           </TouchableOpacity>
@@ -137,6 +137,7 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 2,
   },
+  pickerContainerDark: { backgroundColor: '#1C1C1E' },
   pickerDoneButton: {
     alignItems: 'flex-end',
     paddingHorizontal: 16,
@@ -144,6 +145,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: '#E8E0D4',
   },
+  pickerDoneButtonDark: { borderTopColor: '#38383A' },
   pickerDoneText: { fontSize: 15, fontWeight: '700', color: '#FF6B47' },
   dateCard: {
     backgroundColor: '#FFFFFF',
