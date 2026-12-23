@@ -7,11 +7,6 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#FFF8F0"
-    },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.jaehwang.travelcompanion",
@@ -59,7 +54,20 @@
           "locationAlwaysAndWhenInUsePermission": "현재 위치를 체크인에 사용하기 위해 위치 접근 권한이 필요합니다."
         }
       ],
-      "expo-image"
+      "expo-image",
+      "@react-native-community/datetimepicker",
+      "expo-localization",
+      "expo-status-bar",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 390,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFF8F0"
+        }
+      ]
     ]
   }
 }

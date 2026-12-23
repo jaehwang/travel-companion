@@ -206,7 +206,7 @@ export default function ScheduleScreen() {
                 </View>
                 <Text style={styles.adviceText}>{advice}</Text>
               </View>
-            ) : null
+            ) : undefined
           }
         />
       )}

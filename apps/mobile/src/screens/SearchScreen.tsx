@@ -3,6 +3,7 @@ import {
   View,
   Text,
   TextInput,
+  type TextInputInstance,
   FlatList,
   TouchableOpacity,
   StyleSheet,
@@ -108,7 +109,7 @@ export default function SearchScreen() {
   const [results, setResults] = useState<SearchItem[]>([]);
   const [loading, setLoading] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
 
   // 탭 포커스 시 검색창 자동 포커스
   useFocusEffect(
