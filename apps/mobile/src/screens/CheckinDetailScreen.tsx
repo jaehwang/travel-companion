@@ -9,14 +9,14 @@ import {
   Linking,
 } from 'react-native';
 import { Image } from 'expo-image';
-import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
+import { useNavigation, useRoute, type NavigationProp, type RouteProp } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import type { Checkin } from '@travel-companion/shared';
 import { CATEGORY_META } from '../utils/categoryIcons';
 import { useTripsStore } from '../store/tripsStore';
+import type { RootStackParamList } from '../navigation/AppNavigator';
 
-type CheckinDetailRouteProp = RouteProp<{ CheckinDetail: { checkin: Checkin } }, 'CheckinDetail'>;
+type CheckinDetailRouteProp = RouteProp<RootStackParamList, 'CheckinDetail'>;
 
 function formatDateTime(dateStr: string): string {
   return new Intl.DateTimeFormat('ko-KR', {
@@ -30,7 +30,7 @@ function formatDateTime(dateStr: string): string {
 }
 
 export default function CheckinDetailScreen() {
-  const navigation = useNavigation();
+  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
   const route = useRoute<CheckinDetailRouteProp>();
   const { top, bottom } = useSafeAreaInsets();
   const { checkin } = route.params;
@@ -127,7 +127,7 @@ export default function CheckinDetailScreen() {
           {trip ? (
             <TouchableOpacity
               style={styles.tripRow}
-              onPress={() => navigation.navigate('MainTabs' as any, { screen: 'TripsTab', params: { screen: 'Trip', params: { trip } } })}
+              onPress={() => navigation.navigate('MainTabs', { screen: 'TripsTab', params: { screen: 'Trip', params: { trip } } })}
             >
               <Ionicons name="briefcase-outline" size={15} color="#6B7280" />
               <Text style={styles.tripText}>{trip.title}</Text>

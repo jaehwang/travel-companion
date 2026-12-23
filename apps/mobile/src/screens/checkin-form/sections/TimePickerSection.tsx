@@ -15,12 +15,12 @@ export default function TimePickerSection({ checkedInAt, onClose, onClear, onCha
   return (
     <View style={[
       styles.container,
-      isDark && { backgroundColor: '#1C1C1E', borderTopColor: '#38383A' },
+      isDark && styles.containerDark,
     ]}>
       <View style={styles.header}>
-        <Text style={[styles.title, isDark && { color: '#F9FAFB' }]}>언제 방문했나요?</Text>
+        <Text style={[styles.title, isDark && styles.titleDark]}>언제 방문했나요?</Text>
         <TouchableOpacity onPress={onClose}>
-          <Text style={[styles.closeButton, isDark && { backgroundColor: '#2C2C2E', color: '#9CA3AF' }]}>완료</Text>
+          <Text style={[styles.closeButton, isDark && styles.closeButtonDark]}>완료</Text>
         </TouchableOpacity>
       </View>
       <DateTimePicker
@@ -48,6 +48,10 @@ const styles = StyleSheet.create({
     borderTopColor: '#E8E0D4',
     paddingBottom: 20,
   },
+  containerDark: {
+    backgroundColor: '#1C1C1E',
+    borderTopColor: '#38383A',
+  },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -60,6 +64,9 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: '#1F2937',
   },
+  titleDark: {
+    color: '#F9FAFB',
+  },
   closeButton: {
     fontSize: 13,
     fontWeight: '600',
@@ -69,6 +76,10 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: 999,
     overflow: 'hidden',
+  },
+  closeButtonDark: {
+    color: '#9CA3AF',
+    backgroundColor: '#2C2C2E',
   },
   clearButton: {
     alignSelf: 'center',

@@ -23,7 +23,7 @@ import CheckinMapBottomSheet from '../components/map/CheckinMapBottomSheet';
 
 interface MapHandlerDeps {
   navigation: ReturnType<typeof useNavigation<any>>;
-  mapRef: React.RefObject<MapView>;
+  mapRef: React.RefObject<MapView | null>;
   checkins: Checkin[];
   region: Region;
   trips: ReturnType<typeof useTripsStore<any>>;

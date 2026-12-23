@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react-native';
-import { useCheckinClusters } from '../useCheckinClusters';
+import { useCheckinClusters, type CheckinFeature, type ClusterFeature, type ClusterOrPoint } from '../useCheckinClusters';
 import type { Checkin } from '@travel-companion/shared';
 import type { Region } from 'react-native-maps';
 
@@ -48,6 +48,14 @@ const CITY_REGION: Region = {
   longitudeDelta: 0.1,
 };
 
+function isCluster(feature: ClusterOrPoint): feature is ClusterFeature {
+  return feature.properties.cluster;
+}
+
+function isPoint(feature: ClusterOrPoint): feature is CheckinFeature {
+  return !feature.properties.cluster;
+}
+
 describe('useCheckinClusters', () => {
   it('체크인이 없으면 clusters가 빈 배열이다', () => {
     const { result } = renderHook(() => useCheckinClusters([], CITY_REGION));
@@ -67,8 +75,8 @@ describe('useCheckinClusters', () => {
     const checkin = makeCheckin('c1', BASE_LAT, BASE_LNG);
     const { result } = renderHook(() => useCheckinClusters([checkin], CITY_REGION));
 
-    const point = result.current.clusters[0];
-    expect(point.properties?.checkin).toEqual(checkin);
+    const point = result.current.clusters.find(isPoint);
+    expect(point?.properties.checkin).toEqual(checkin);
   });
 
   it('멀리 떨어진 체크인 2개는 줌 인 시 개별 포인트 2개로 반환된다', () => {
@@ -95,9 +103,9 @@ describe('useCheckinClusters', () => {
     expect(result.current.clusters.length).toBeLessThan(3);
 
     // 클러스터가 존재하면 cluster: true 플래그를 가진다
-    const clusterFeature = result.current.clusters.find(c => c.properties?.cluster === true);
+    const clusterFeature = result.current.clusters.find(isCluster);
     if (clusterFeature) {
-      expect(clusterFeature.properties?.point_count).toBeGreaterThan(1);
+      expect(clusterFeature.properties.point_count).toBeGreaterThan(1);
     }
   });
 
@@ -109,9 +117,9 @@ describe('useCheckinClusters', () => {
     ];
     const { result } = renderHook(() => useCheckinClusters(checkins, ZOOMED_OUT_REGION));
 
-    const clusterFeature = result.current.clusters.find(c => c.properties?.cluster === true);
+    const clusterFeature = result.current.clusters.find(isCluster);
     if (clusterFeature) {
-      const clusterId = clusterFeature.properties?.cluster_id as number;
+      const clusterId = clusterFeature.properties.cluster_id;
       const leaves = result.current.supercluster.getLeaves(clusterId, Infinity);
       expect(leaves.length).toBeGreaterThan(1);
       // 각 leaf에 원본 checkin이 있다
