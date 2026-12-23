@@ -69,8 +69,8 @@ export async function deleteTrip(id: string, moveCheckins?: boolean): Promise<vo
   await apiFetch<{ success: boolean }>(path, { method: 'DELETE' });
 }
 
-export async function fetchTripTagline(tripId: string): Promise<string> {
-  const data = await apiFetch<{ tagline: string }>(`/api/trips/${tripId}/tagline`, {
+export async function fetchTripTagline(tripId: string): Promise<string | null> {
+  const data = await apiFetch<{ tagline: string | null }>(`/api/trips/${tripId}/tagline`, {
     method: 'POST',
   });
   return data.tagline;

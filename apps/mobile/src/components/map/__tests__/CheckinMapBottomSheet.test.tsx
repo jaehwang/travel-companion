@@ -46,6 +46,7 @@ const defaultProps = {
   selectedCheckins: null as Checkin[] | null,
   headerTitle: null as string | null,
   onCheckinPress: jest.fn(),
+  onCollapse: jest.fn(),
 };
 
 describe('CheckinMapBottomSheet', () => {
