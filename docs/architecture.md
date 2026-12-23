@@ -54,8 +54,8 @@
 
 | 항목 | 내용 |
 |------|------|
-| 프레임워크 | Expo 55 + React Native 0.83 |
-| 언어 | TypeScript 5.9 |
+| 프레임워크 | Expo 58 + React Native 0.88 |
+| 언어 | TypeScript 6.0 |
 | 네비게이션 | React Navigation 7 (Stack + Bottom Tabs) |
 | 지도 | react-native-maps |
 | 상태 관리 | zustand |

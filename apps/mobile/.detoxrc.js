@@ -41,9 +41,11 @@ module.exports = {
     'ios.development': {
       type: 'ios.app',
       binaryPath: 'ios/build/Build/Products/Release-iphonesimulator/TravelCompanion.app',
-      // NODE_ENV=development → .env.development 로드, -configuration Release → Metro 불필요
+      // -configuration Release → Metro 불필요
+      // Expo SDK 58부터 Release 빌드는 NODE_ENV와 무관하게 .env.production을 읽는다.
+      // 셸 환경변수가 .env 파일보다 우선하므로 .env.development를 직접 export해 운영 API 호출을 막는다.
       build: [
-        'NODE_ENV=development',
+        'set -a && . ./.env.development && set +a &&',
         'xcodebuild',
         '-workspace ios/TravelCompanion.xcworkspace',
         '-scheme TravelCompanion',

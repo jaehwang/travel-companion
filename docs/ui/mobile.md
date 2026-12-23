@@ -829,7 +829,9 @@ EXPO_PUBLIC_PHOTO_CDN_URL     # Cloudflare Worker URL (사진 CDN 도메인 치�
 
 **실행 방법**
 - 시뮬레이터: `npx expo run:ios`
-- 실기기: `NODE_ENV=production npx expo run:ios --device`
+- 실기기: `npx expo run:ios --device --configuration Release`
+
+Expo SDK 58부터 `NODE_ENV`는 무시된다. Debug 빌드는 `.env.development`, Release 빌드는 `.env.production`을 읽는다. 셸 환경변수는 `.env` 파일보다 우선한다(Detox `ios.development` 빌드가 이 방식으로 개발 환경을 사용).
 
 ---
 

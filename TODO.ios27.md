@@ -1,5 +1,9 @@
 # Xcode 27 / iOS 27 빌드 대응 (2026-09-23)
 
+> **2026-12-23: Expo SDK 58 업그레이드로 아래 우회 방법은 더 이상 필요 없다.** `npx expo run:ios`를 그대로 사용한다.
+> SDK 55에서 만든 `ios/` 폴더가 남아 있으면 `npx expo prebuild --clean -p ios`로 다시 만든다.
+> 1~3번과 빌드 명령은 기록용이다. 실기기 확인이 끝나면 이 문서를 삭제해도 된다.
+
 Xcode 27(iOS 27 SDK) 환경에서 Expo SDK 55 모바일 앱을 실기기(iOS 27.0)에 빌드·실행하면서 겪은 문제 세 가지와 해결 방법을 정리한다.
 
 ## 환경
@@ -173,16 +177,12 @@ xcrun devicectl device process launch --device 00008120-001C29A83CB8201E com.jae
 
 ---
 
-## Expo SDK 58 정식 출시 후 할 일
+## Expo SDK 58 업그레이드 결과 (2026-12-23)
 
-1. Expo SDK 58로 업그레이드한다. DeviceHub 인식과 UIScene 지원이 모두 들어 있다.
-2. `SceneDelegate.swift`를 공식 방식으로 바꾼다.
-   ```swift
-   internal import Expo
-
-   @objc(SceneDelegate)
-   class SceneDelegate: ExpoAppSceneDelegate {}
-   ```
-   `AppDelegate`는 `ExpoReactNativeFactoryProvider`를 채택하도록 바꾼다(SDK 58 템플릿 참고).
-3. `npx expo run:ios`가 다시 동작하는지 확인하고, 되면 `xcodebuild` 우회 방식을 그만 쓴다.
-4. `ENABLE_USER_SCRIPT_SANDBOXING`이 `YES`로 돌아왔는지 확인한다.
+- [x] Expo SDK 58.1.5 / React Native 0.88.2로 업그레이드
+- [x] `prebuild`가 공식 `SceneDelegate`(`ExpoAppSceneDelegate` 상속), `ExpoReactNativeFactoryProvider`, `UIApplicationSceneManifest`를 생성함
+- [x] Xcode 27.3 / iOS 27.3 시뮬레이터에서 `npx expo run:ios --configuration Release` 빌드·실행 확인
+- [x] `ENABLE_USER_SCRIPT_SANDBOXING`: SDK 58 템플릿은 이 값을 지정하지 않으며, 수정 없이 JS 번들 단계가 성공함
+- [ ] 실기기 빌드·실행
+- [ ] Google 로그인 리다이렉트(딥링크), 지도, 사진 선택·업로드, 사진 뷰어 제스처
+- [ ] Detox E2E
