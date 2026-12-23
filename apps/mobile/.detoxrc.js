@@ -1,3 +1,8 @@
+// 빌드 대상은 특정 기기가 아닌 일반 시뮬레이터로 지정한다.
+// 기기 이름만 주면 xcodebuild가 최신 iOS 런타임에서 찾으므로, 그 런타임에 해당 기기가 없으면 실패한다.
+// 일반 대상은 모든 아키텍처를 빌드하므로 현재 Mac의 아키텍처로 제한한다.
+const SIMULATOR_DESTINATION = '-destination "generic/platform=iOS Simulator" ARCHS=$(uname -m)';
+
 /** @type {Detox.DetoxConfig} */
 module.exports = {
   testRunner: {
@@ -19,7 +24,7 @@ module.exports = {
         '-scheme TravelCompanion',
         '-configuration Debug',
         '-sdk iphonesimulator',
-        '-destination "platform=iOS Simulator,name=iPhone 17 Pro"',
+        SIMULATOR_DESTINATION,
         '-derivedDataPath ios/build',
         'build',
       ].join(' '),
@@ -33,7 +38,7 @@ module.exports = {
         '-scheme TravelCompanion',
         '-configuration Release',
         '-sdk iphonesimulator',
-        '-destination "platform=iOS Simulator,name=iPhone 17 Pro"',
+        SIMULATOR_DESTINATION,
         '-derivedDataPath ios/build',
         'build',
       ].join(' '),
@@ -51,7 +56,7 @@ module.exports = {
         '-scheme TravelCompanion',
         '-configuration Release',
         '-sdk iphonesimulator',
-        '-destination "platform=iOS Simulator,name=iPhone 17 Pro"',
+        SIMULATOR_DESTINATION,
         '-derivedDataPath ios/build',
         'build',
       ].join(' '),

@@ -28,7 +28,7 @@ describe('HomeScreen', () => {
     await expect(element(by.id('list-trips'))).toBeVisible();
   });
 
-  it('탭바 + 버튼이 표시된다', async () => {
-    await expect(element(by.id('btn-tab-add'))).toBeVisible();
+  it('탭바 만들기 버튼이 표시된다', async () => {
+    await expect(element(by.id('btn-tab-make'))).toBeVisible();
   });
 });
